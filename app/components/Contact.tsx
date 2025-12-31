@@ -61,10 +61,6 @@ export default function Contact() {
                         <MessageCircle className="w-4 h-4" />
                         <span>WhatsApp</span>
                       </a>
-                      <a href="mailto:waqasrajput119@gmail.com" className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg flex items-center space-x-2 transition-colors duration-300">
-                        <Mail className="w-4 h-4" />
-                        <span>Email</span>
-                      </a>
                     </div>
                   </div>
                 </div>
@@ -101,7 +97,12 @@ export default function Contact() {
           >
             <div className="bg-gradient-to-br from-gray-800 to-gray-900 p-8 rounded-xl shadow-2xl border border-gray-700">
               <h3 className="text-2xl font-bold text-white mb-6">Send us a Message</h3>
-              <form action="mailto:waqasrajput119@gmail.com" method="post" encType="text/plain" className="space-y-6">
+              <form onSubmit={(e) => {
+                e.preventDefault();
+                const formData = new FormData(e.target as HTMLFormElement);
+                const message = `*New Inquiry*%0A%0A*Name:* ${formData.get('name')}%0A*Phone:* ${formData.get('phone')}%0A*Email:* ${formData.get('email')}%0A*Service:* ${formData.get('service')}%0A*Message:* ${formData.get('message')}`;
+                window.open(`https://api.whatsapp.com/send?phone=923006030119&text=${message}`, '_blank');
+              }} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-gray-300 mb-2">Name</label>
@@ -156,9 +157,10 @@ export default function Contact() {
                 </div>
                 <button 
                   type="submit"
-                  className="w-full bg-gradient-to-r from-yellow-500 to-orange-500 hover:from-yellow-600 hover:to-orange-600 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105"
+                  className="w-full bg-green-500 hover:bg-green-600 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2"
                 >
-                  Send Message
+                  <MessageCircle className="w-5 h-5" />
+                  <span>Send WhatsApp Message</span>
                 </button>
               </form>
             </div>
